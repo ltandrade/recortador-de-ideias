@@ -2,7 +2,7 @@
  * Recortador de ideias — estilos.
  * Visual do design system "Portfólio": off-white, preto, lima (ação), laranja (contato), roxo (divisor);
  * Space Grotesk + Instrument Serif itálico + Inter + Roboto Mono em caixa-alta.
- * Blocos retos e cor chapada: sem sombra, sem gradiente, sem canto arredondado — só a pílula e o selo.
+ * Blocos retos e cor chapada: sem sombra, sem gradiente, sem canto arredondado — só a pílula.
  */
 :root {
   --base-preto: #1f1d1e;
@@ -52,9 +52,7 @@ i { font-style: italic; }
 button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid var(--acento-laranja); outline-offset: 2px; }
 
 /* Hero */
-.hero { padding: 72px 0 64px; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gutter); align-items: center; }
-.selo { width: 190px; height: 190px; border-radius: 50%; background: var(--acento-lima); display: grid; place-items: center; text-align: center; transform: rotate(12deg); padding: 28px; font: 500 13px/1.5 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.hero { padding: 72px 0 56px; }
 
 /* Faixa */
 .faixa { background: var(--acento-lima); height: 80px; overflow: hidden; display: flex; align-items: center; }
@@ -64,12 +62,24 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visib
 .faixa-trilho i { font-style: normal; }
 @keyframes rola { to { transform: translateX(-50%); } }
 
+/* Passos */
+.passo { color: var(--acento-laranja); }
+.mesa .passo { color: var(--acento-lima); }
+
+/* Método */
+.metodo { padding: 72px 0 0; }
+.modos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+.modo { display: grid; align-content: start; gap: 10px; text-align: left; background: transparent; color: var(--base-preto); border: 1.5px solid var(--base-preto); border-radius: 0; padding: 20px 20px 24px; min-height: 44px; cursor: pointer; font: inherit; }
+.modo-nome { font: 700 28px/1 var(--font-display); letter-spacing: -.02em; }
+.modo-txt { font: 400 15px/1.45 var(--font-sans); }
+.modo:hover { background: var(--wire-placeholder); }
+.modo[aria-selected="true"] { background: var(--base-preto); color: var(--base-off-white); }
+.modo[aria-selected="true"] .modo-nome::after { content: " ✦"; color: var(--acento-lima); }
+.ir { margin-top: 40px; }
+
 /* Mesa */
 .mesa { background: var(--base-preto); color: var(--base-off-white); padding: 64px 0 72px; }
-.modos { display: flex; flex-wrap: wrap; gap: 10px; }
-.modos .pill { color: var(--base-off-white); border-color: var(--base-off-white); }
-.modos .pill[aria-selected="true"] { background: var(--base-off-white); color: var(--base-preto); }
-.modo-desc { font: 400 22px/1.4 var(--font-sans); max-width: 62ch; margin: 24px 0 32px; color: var(--base-off-white); }
+.modo-desc { font: 400 18px/1.45 var(--font-sans); max-width: 62ch; margin: -8px 0 28px; color: var(--wire-placeholder); }
 .barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 32px; }
 .faixa-ctl { display: flex; align-items: center; gap: 10px; margin-left: auto; }
 .faixa-ctl input { width: 140px; }
@@ -130,8 +140,8 @@ input[type=text] { width: 100%; font: 500 16px/1.3 var(--font-display); padding:
 .peso output { width: 3em; text-align: right; }
 
 /* Caderno e desvio */
-.duo { padding: 0 0 var(--secao); }
-.duo-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--margem); border-top: 1.5px solid var(--base-preto); padding-top: 40px; }
+.duo { padding: 72px 0 var(--secao); }
+.duo-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--margem); }
 #caderno { list-style: none; padding: 0; margin: 0 0 20px; }
 #caderno li { display: flex; gap: 12px; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--wire-linha); padding: 12px 0; font: 500 20px/1.25 var(--font-display); }
 #caderno li button { flex: none; font: 400 11px var(--font-mono); text-transform: uppercase; letter-spacing: .04em; background: none; border: 0; color: #6b6660; cursor: pointer; min-height: 44px; padding: 0 4px; }
@@ -159,12 +169,14 @@ input[type=text] { width: 100%; font: 500 16px/1.3 var(--font-display); padding:
 
 @media (max-width: 860px) {
   .cols, .cols2, .duo-grid, .fontes { grid-template-columns: minmax(0, 1fr); }
-  .hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .selo { width: 140px; height: 140px; padding: 20px; font-size: 11px; justify-self: end; margin-top: -20px; }
+  .modos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .faixa-ctl { margin-left: 0; }
 }
 @media (max-width: 600px) {
   .hero { padding: 48px 0 40px; }
+  .modos { grid-template-columns: minmax(0, 1fr); }
+  .modo { padding: 16px; }
+  .modo-nome { font-size: 24px; }
   .lead, .modo-desc { font-size: 18px; }
   .pill { padding: 12px 18px; }
   .barra .pill { flex: 1 1 auto; }

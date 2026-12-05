@@ -13,13 +13,10 @@
 <body>
 
 <header class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="label-m">Ferramenta ✦ Cut-up ✦ Verbasizer</p>
-      <h1 class="titulo">Recortador de <em>ideias</em></h1>
-      <p class="lead">Escreva frases sobre assuntos que não têm nada a ver um com o outro, corte, misture e leia o que o acaso juntou. É o método que David Bowie usou por décadas, com tesoura e depois no computador.</p>
-    </div>
-    <div class="selo" aria-hidden="true"><span>Corte ✦ Misture ✦ Leia</span></div>
+  <div class="wrap">
+    <p class="label-m">Ferramenta ✦ Cut-up ✦ Verbasizer</p>
+    <h1 class="titulo">Recortador de <em>ideias</em></h1>
+    <p class="lead">Escreva frases sobre assuntos que não têm nada a ver um com o outro, corte, misture e leia o que o acaso juntou. É o método que David Bowie usou por décadas, com tesoura e depois no computador.</p>
   </div>
 </header>
 
@@ -31,35 +28,25 @@
 </div>
 
 <main>
-<section class="mesa" id="mesa" aria-label="Mesa de recorte">
+<section class="metodo" id="metodo" aria-label="Método">
   <div class="wrap">
-    <div class="modos" role="tablist" aria-label="Modo">
-      <button class="pill" role="tab" data-modo="verbasizer">Verbasizer</button>
-      <button class="pill" role="tab" data-modo="cutup">Cut-up</button>
-      <button class="pill" role="tab" data-modo="foldin">Fold-in</button>
-      <button class="pill" role="tab" data-modo="grade">Grade</button>
+    <p class="label-m passo">Passo 1 ✦ Método</p>
+    <h2 class="display-s">Escolha como cortar</h2>
+    <div class="modos" role="tablist" aria-label="Método">
+      <button class="modo" role="tab" data-modo="verbasizer"><span class="modo-nome">Verbasizer</span><span class="modo-txt">Cada frase é dividida entre colunas. Cada linha nova pega pedaços de colunas e frases diferentes, como no programa de Bowie.</span></button>
+      <button class="modo" role="tab" data-modo="cutup"><span class="modo-nome">Cut-up</span><span class="modo-txt">Textos sobre assuntos sem relação, cortados em tiras de poucas palavras e religados ao acaso.</span></button>
+      <button class="modo" role="tab" data-modo="foldin"><span class="modo-nome">Fold-in</span><span class="modo-txt">Duas páginas dobradas ao meio: metade de uma frase encostada na metade de outra.</span></button>
+      <button class="modo" role="tab" data-modo="grade"><span class="modo-nome">Grade</span><span class="modo-txt">Colunas de palavras, como substantivos, verbos e lugares. Cada linha sorteia uma de cada.</span></button>
     </div>
-    <p class="modo-desc" id="modoDesc"></p>
-
-    <div class="barra">
-      <button class="pill solido" id="bMix">Embaralhar</button>
-      <button class="pill contorno" id="bDesfaz" disabled>Desfazer</button>
-      <button class="pill contorno" id="bSolta">Soltar fixadas</button>
-      <button class="pill contorno" id="bCopia">Copiar</button>
-      <button class="pill contorno" id="bBaixa">Baixar .txt</button>
-      <label class="faixa-ctl label-s">Linhas <output id="oLin">6</output>
-        <input type="range" id="lin" min="1" max="12" value="6"></label>
-    </div>
-
-    <div id="linhas" aria-live="polite"></div>
-    <p class="dica label-s">Toque numa tira para fixá-la ✦ A estrela guarda a linha no caderno ✦ Tecla E embaralha</p>
   </div>
 </section>
 
+
 <section class="painel" aria-label="Material">
   <div class="wrap">
+    <p class="label-m passo">Passo 2 ✦ Texto</p>
     <div class="painel-topo">
-      <h2 class="display-s">Material</h2>
+      <h2 class="display-s">Seu material</h2>
       <div class="exemplos">
         <span class="label-s">Exemplos</span>
         <button class="pill contorno-escuro" data-ex="cidade">Cidade à noite</button>
@@ -110,6 +97,28 @@
       <div class="gradecols" id="gradeCols"></div>
       <p class="nota">Palavras separadas por vírgula. O peso é a chance de a coluna aparecer em cada linha. O Verbasizer original deixava restringir colunas a substantivos, verbos, adjetivos.</p>
     </div>
+    <div class="ir"><button class="pill solido" id="bVer">Embaralhar e ver o resultado ↓</button></div>
+  </div>
+</section>
+
+<section class="mesa" id="mesa" aria-label="Resultado">
+  <div class="wrap">
+    <p class="label-m passo">Passo 3 ✦ Resultado</p>
+    <h2 class="display-s">A mesa de recortes</h2>
+    <p class="modo-desc" id="modoDesc"></p>
+
+    <div class="barra">
+      <button class="pill solido" id="bMix">Embaralhar</button>
+      <button class="pill contorno" id="bDesfaz" disabled>Desfazer</button>
+      <button class="pill contorno" id="bSolta">Soltar fixadas</button>
+      <button class="pill contorno" id="bCopia">Copiar</button>
+      <button class="pill contorno" id="bBaixa">Baixar .txt</button>
+      <label class="faixa-ctl label-s">Linhas <output id="oLin">6</output>
+        <input type="range" id="lin" min="1" max="12" value="6"></label>
+    </div>
+
+    <div id="linhas" aria-live="polite"></div>
+    <p class="dica label-s">Toque numa tira para fixá-la ✦ A estrela guarda a linha no caderno ✦ Tecla E embaralha</p>
   </div>
 </section>
 
@@ -158,7 +167,7 @@
 <footer class="rodape">
   <div class="wrap">
     <p>Projeto independente, sem ligação com David Bowie, Ty Roberts ou Brian Eno. Código aberto sob licença MIT.</p>
-    <a href="#mesa" class="label-m">Voltar ao topo ↑</a>
+    <a href="#metodo" class="label-m">Voltar ao método ↑</a>
   </div>
 </footer>
 

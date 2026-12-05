@@ -197,6 +197,10 @@
 
   /* ---------- Barra ---------- */
   $('#bMix').addEventListener('click', () => embaralha());
+  $('#bVer').addEventListener('click', () => {
+    embaralha();
+    $('#mesa').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
   $('#bDesfaz').addEventListener('click', () => {
     if (!historico.length) return;
     linhas = historico.pop(); desenhaMesa();
