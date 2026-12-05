@@ -2,7 +2,9 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const M = require('../js/motor.js');
-const D = require('../js/dados.js');
+const DADOS = require('../js/dados.js');
+const I = require('../js/i18n.js');
+const D = DADOS.pt;
 
 test('frases separa por linha e por pontuação final', () => {
   assert.deepEqual(M.frases('Um dois. Três quatro!\nCinco'), ['Um dois.', 'Três quatro!', 'Cinco']);
@@ -72,4 +74,37 @@ test('mescla mantém tiras fixadas na posição', () => {
   const nova = [{ t: 'x' }, { t: 'y' }, { t: 'z' }];
   assert.deepEqual(M.mescla(antiga, nova).map(c => c.t), ['x', 'b', 'z']);
   assert.deepEqual(M.mescla([{ t: 'a' }, { t: 'b' }, { t: 'c', pin: true }], [{ t: 'x' }]).map(c => c.t), ['x', 'c']);
+});
+
+test('limpa tira pontuação espanhola do começo', () => {
+  assert.equal(M.limpa('¿quién más'), 'quién más');
+  assert.equal(M.limpa('¡ya!'), 'ya');
+});
+
+test('os três idiomas têm as mesmas chaves de interface', () => {
+  const base = Object.keys(I.textos.pt).sort();
+  for (const l of ['en', 'es']) assert.deepEqual(Object.keys(I.textos[l]).sort(), base, l);
+  for (const l of I.IDIOMAS) assert.equal(I.textos[l].faixa.length, I.textos.pt.faixa.length);
+});
+
+test('os três idiomas têm exemplos com o mesmo formato', () => {
+  for (const l of ['pt', 'en', 'es']) {
+    const d = DADOS[l];
+    for (const ex of ['cidade', 'marca']) {
+      assert.ok(M.frases(d.verbasizer[ex]).length >= 8, l + ' verbasizer ' + ex);
+      assert.equal(d.cutup[ex].n.length, 4); assert.equal(d.cutup[ex].t.length, 4);
+      assert.equal(d.foldin[ex].length, 2);
+      assert.equal(d.grade[ex].length, 5);
+    }
+    assert.equal(d.cartas.length, DADOS.pt.cartas.length, l + ' cartas');
+  }
+});
+
+test('t() troca variáveis e detecta idioma do navegador', () => {
+  I.idioma = 'en';
+  assert.equal(I.t('fraseN', { n: 3 }), '3 sentences');
+  I.idioma = 'pt';
+  assert.equal(I.detecta(null, 'es-AR'), 'es');
+  assert.equal(I.detecta(null, 'fr-FR'), 'pt');
+  assert.equal(I.detecta('en', 'pt-BR'), 'en');
 });

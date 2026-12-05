@@ -1,30 +1,29 @@
-/* Interface do Recortador de ideias. Depende de Motor (motor.js) e Dados (dados.js). */
+/* Interface do Recortador de ideias. Depende de Motor (motor.js), I18N (i18n.js) e Dados (dados.js). */
 (function () {
   'use strict';
-  const M = window.Motor, D = window.Dados;
+  const M = window.Motor, I = window.I18N, DADOS = window.Dados;
+  const t = I.t;
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-  const DESC = {
-    verbasizer: 'Como o programa de Bowie: cada frase é dividida entre colunas, e cada linha nova pega pedaços de colunas e de frases diferentes.',
-    cutup: 'O cut-up clássico: textos sobre assuntos sem relação, cortados em tiras de poucas palavras e religados ao acaso. O peso decide quanto cada fonte aparece.',
-    foldin: 'A variação de Burroughs: duas páginas dobradas ao meio, metade de uma frase encostada na metade de outra.',
-    grade: 'Colunas de palavras, como as colunas de substantivos, verbos e adjetivos do Verbasizer. Cada linha sorteia uma palavra de cada coluna.'
-  };
+  const copiaObj = o => JSON.parse(JSON.stringify(o));
 
   /* ---------- Estado ---------- */
   const guarda = {
     ler(k, d) { try { const v = localStorage.getItem('recortador_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     gravar(k, v) { try { localStorage.setItem('recortador_' + k, JSON.stringify(v)); } catch (e) { /* sem armazenamento */ } }
   };
+
+  I.idioma = I.detecta(guarda.ler('idioma', null), navigator.language);
+  const D = () => DADOS[I.idioma];
+
   const padrao = () => ({
     modo: 'verbasizer',
     nLinhas: 6,
-    vb: { texto: D.verbasizer.cidade, cols: 4, mistura: 70, pesos: [100, 100, 100, 100, 100, 100] },
-    cu: { fontes: D.cutup.cidade.t.map((t, i) => ({ nome: D.cutup.cidade.n[i], texto: t, peso: 3 })), tam: 4, tiras: 3, irreg: true, alterna: true },
-    fi: { a: D.foldin.cidade[0], b: D.foldin.cidade[1] },
-    gr: { cols: JSON.parse(JSON.stringify(D.grade.cidade)) }
+    vb: { texto: D().verbasizer.cidade, cols: 4, mistura: 70, pesos: [100, 100, 100, 100, 100, 100] },
+    cu: { fontes: D().cutup.cidade.t.map((tx, i) => ({ nome: D().cutup.cidade.n[i], texto: tx, peso: 3 })), tam: 4, tiras: 3, irreg: true, alterna: true },
+    fi: { a: D().foldin.cidade[0], b: D().foldin.cidade[1] },
+    gr: { cols: copiaObj(D().grade.cidade) }
   });
   const S = Object.assign(padrao(), guarda.ler('estado', {}));
   let linhas = [];
@@ -51,7 +50,7 @@
 
   function embaralha(guardarHistorico = true) {
     if (guardarHistorico && linhas.length) {
-      historico.push(JSON.parse(JSON.stringify(linhas)));
+      historico.push(copiaObj(linhas));
       if (historico.length > 30) historico.shift();
     }
     const gera = gerador();
@@ -67,24 +66,31 @@
   }
 
   /* ---------- Mesa ---------- */
+  // O rótulo de cada tira vem do idioma atual e dos nomes que o usuário deu às fontes e colunas.
+  function rotulo(c) {
+    if (S.modo === 'verbasizer') return t('coluna') + ' ' + (c.s + 1);
+    if (S.modo === 'foldin') return c.s === 0 ? t('fi.a') : t('fi.b');
+    if (S.modo === 'cutup') return (S.cu.fontes[c.s] && S.cu.fontes[c.s].nome) || c.rot || '';
+    return (S.gr.cols[c.s] && S.gr.cols[c.s].nome) || c.rot || '';
+  }
   const texto = l => l.map(c => c.t).join(' / ');
   function desenhaMesa() {
     $('#bDesfaz').disabled = !historico.length;
     if (!linhas.length) {
-      $('#linhas').innerHTML = '<p class="vazio-mesa">Escreva algo no material abaixo e toque em Embaralhar.</p>';
+      $('#linhas').innerHTML = `<p class="vazio-mesa">${esc(t('mesa.vazia'))}</p>`;
       return;
     }
     $('#linhas').innerHTML = linhas.map((l, i) => {
       const on = caderno.includes(texto(l));
       return '<div class="linha">' + l.map((c, j) =>
         `<button class="tira c${c.s % 6}${c.pin ? ' pin' : ''}" data-l="${i}" data-c="${j}" aria-pressed="${c.pin}">` +
-        `<span class="rot">${esc(c.rot || '')}</span><span>${esc(c.t)}</span></button>`).join('') +
-        `<button class="estrela${on ? ' on' : ''}" data-estrela="${i}" aria-label="Guardar linha no caderno" aria-pressed="${on}">★</button></div>`;
+        `<span class="rot">${esc(rotulo(c))}${c.pin ? ' ✦ ' + esc(t('fixada')) : ''}</span><span>${esc(c.t)}</span></button>`).join('') +
+        `<button class="estrela${on ? ' on' : ''}" data-estrela="${i}" aria-label="${esc(t('aria.estrela'))}" aria-pressed="${on}">★</button></div>`;
     }).join('');
   }
   $('#linhas').addEventListener('click', e => {
-    const t = e.target.closest('.tira');
-    if (t) { const c = linhas[t.dataset.l][t.dataset.c]; c.pin = !c.pin; desenhaMesa(); return; }
+    const tira = e.target.closest('.tira');
+    if (tira) { const c = linhas[tira.dataset.l][tira.dataset.c]; c.pin = !c.pin; desenhaMesa(); return; }
     const s = e.target.closest('[data-estrela]');
     if (s) {
       const x = texto(linhas[s.dataset.estrela]);
@@ -97,14 +103,14 @@
   /* ---------- Painel: Verbasizer ---------- */
   function desenhaPesos() {
     $('#vbPesos').innerHTML = Array.from({ length: S.vb.cols }, (_, j) =>
-      `<label class="label-s">Coluna ${j + 1}<input type="range" min="0" max="100" step="10" value="${S.vb.pesos[j]}" data-peso="${j}" aria-label="Peso da coluna ${j + 1}"><output>${S.vb.pesos[j]}%</output></label>`).join('');
+      `<label class="label-s">${esc(t('coluna'))} ${j + 1}<input type="range" min="0" max="100" step="10" value="${S.vb.pesos[j]}" data-peso="${j}" aria-label="${esc(t('aria.pesoColuna', { n: j + 1 }))}"><output>${S.vb.pesos[j]}%</output></label>`).join('');
   }
   function desenhaGrade() {
     const m = M.colunas(S.vb.texto, S.vb.cols);
-    $('#vbConta').textContent = m.length === 1 ? '1 frase' : m.length + ' frases';
+    $('#vbConta').textContent = m.length === 1 ? t('frase1') : t('fraseN', { n: m.length });
     const usados = new Set();
     linhas.forEach(l => l.forEach(c => c.l != null && usados.add(c.l + ':' + c.s)));
-    const cab = '<tr><th>#</th>' + Array.from({ length: S.vb.cols }, (_, j) => `<th>Coluna ${j + 1}</th>`).join('') + '</tr>';
+    const cab = '<tr><th>#</th>' + Array.from({ length: S.vb.cols }, (_, j) => `<th>${esc(t('coluna'))} ${j + 1}</th>`).join('') + '</tr>';
     $('#vbGrade').innerHTML = '<thead>' + cab + '</thead><tbody>' + m.map((row, i) =>
       `<tr><td>${i + 1}</td>${row.map((seg, j) => `<td class="${usados.has(i + ':' + j) ? 'usado' : ''}">${esc(seg)}</td>`).join('')}</tr>`).join('') + '</tbody>';
   }
@@ -125,9 +131,9 @@
   /* ---------- Painel: Cut-up ---------- */
   function desenhaFontes() {
     $('#fontes').innerHTML = S.cu.fontes.map((f, i) => `<div>
-      <input type="text" data-i="${i}" data-k="nome" value="${esc(f.nome)}" aria-label="Nome da fonte ${i + 1}">
-      <textarea rows="6" data-i="${i}" data-k="texto" aria-label="Texto da fonte ${i + 1}" placeholder="Escreva um ou dois parágrafos…">${esc(f.texto)}</textarea>
-      <div class="peso">Peso <input type="range" min="0" max="5" value="${f.peso}" data-i="${i}" data-k="peso" aria-label="Peso da fonte ${i + 1}"><output>${f.peso}</output></div>
+      <input type="text" data-i="${i}" data-k="nome" value="${esc(f.nome)}" aria-label="${esc(t('aria.nomeFonte', { n: i + 1 }))}">
+      <textarea rows="6" data-i="${i}" data-k="texto" aria-label="${esc(t('aria.textoFonte', { n: i + 1 }))}" placeholder="${esc(t('fonte.ph'))}">${esc(f.texto)}</textarea>
+      <div class="peso">${esc(t('peso'))} <input type="range" min="0" max="5" value="${f.peso}" data-i="${i}" data-k="peso" aria-label="${esc(t('aria.pesoFonte', { n: i + 1 }))}"><output>${f.peso}</output></div>
     </div>`).join('');
   }
   $('#fontes').addEventListener('input', e => {
@@ -154,9 +160,9 @@
   /* ---------- Painel: Grade ---------- */
   function desenhaGradeCols() {
     $('#gradeCols').innerHTML = S.gr.cols.map((c, i) => `<div>
-      <input type="text" data-i="${i}" data-k="nome" value="${esc(c.nome)}" aria-label="Nome da coluna ${i + 1}">
-      <textarea rows="5" data-i="${i}" data-k="palavras" aria-label="Palavras da coluna ${i + 1}" placeholder="palavra, outra palavra, …">${esc(c.palavras)}</textarea>
-      <div class="peso">Chance <input type="range" min="0" max="100" step="10" value="${c.peso}" data-i="${i}" data-k="peso" aria-label="Chance da coluna ${i + 1}"><output>${c.peso}%</output></div>
+      <input type="text" data-i="${i}" data-k="nome" value="${esc(c.nome)}" aria-label="${esc(t('aria.nomeColuna', { n: i + 1 }))}">
+      <textarea rows="5" data-i="${i}" data-k="palavras" aria-label="${esc(t('aria.palavrasColuna', { n: i + 1 }))}" placeholder="${esc(t('grade.ph'))}">${esc(c.palavras)}</textarea>
+      <div class="peso">${esc(t('chance'))} <input type="range" min="0" max="100" step="10" value="${c.peso}" data-i="${i}" data-k="peso" aria-label="${esc(t('aria.chanceColuna', { n: i + 1 }))}"><output>${c.peso}%</output></div>
     </div>`).join('');
   }
   $('#gradeCols').addEventListener('input', e => {
@@ -170,26 +176,77 @@
 
   /* ---------- Exemplos ---------- */
   $$('[data-ex]').forEach(b => b.addEventListener('click', () => {
-    const ex = b.dataset.ex, vazio = ex === 'limpar';
-    if (S.modo === 'verbasizer') S.vb.texto = vazio ? '' : D.verbasizer[ex];
+    const ex = b.dataset.ex, vazio = ex === 'limpar', d = D();
+    if (S.modo === 'verbasizer') S.vb.texto = vazio ? '' : d.verbasizer[ex];
     if (S.modo === 'cutup') {
-      const p = vazio ? null : D.cutup[ex];
+      const p = vazio ? null : d.cutup[ex];
       S.cu.fontes = S.cu.fontes.map((f, i) => ({ nome: p ? p.n[i] : f.nome, texto: p ? p.t[i] : '', peso: 3 }));
     }
-    if (S.modo === 'foldin') { S.fi.a = vazio ? '' : D.foldin[ex][0]; S.fi.b = vazio ? '' : D.foldin[ex][1]; }
+    if (S.modo === 'foldin') { S.fi.a = vazio ? '' : d.foldin[ex][0]; S.fi.b = vazio ? '' : d.foldin[ex][1]; }
     if (S.modo === 'grade') {
-      S.gr.cols = vazio ? S.gr.cols.map(c => ({ nome: c.nome, palavras: '', peso: c.peso }))
-        : JSON.parse(JSON.stringify(D.grade[ex]));
+      S.gr.cols = vazio ? S.gr.cols.map(c => ({ nome: c.nome, palavras: '', peso: c.peso })) : copiaObj(d.grade[ex]);
     }
     salva(); preenche(); linhas = []; embaralha(false);
   }));
+
+  /* ---------- Idioma ----------
+   * Ao trocar de idioma, só os textos de exemplo que o usuário não alterou são traduzidos.
+   * Qualquer texto escrito pelo usuário fica como está.
+   */
+  function traduzExemplos(de, para) {
+    const A = DADOS[de], B = DADOS[para];
+    let mudou = false;
+    const troca = (atual, achaOrigem) => {
+      for (const ex of ['cidade', 'marca']) {
+        const r = achaOrigem(ex);
+        if (r && atual === r[0]) { if (r[0] !== r[1]) mudou = true; return r[1]; }
+      }
+      return atual;
+    };
+    S.vb.texto = troca(S.vb.texto, ex => [A.verbasizer[ex], B.verbasizer[ex]]);
+    S.cu.fontes.forEach((f, i) => {
+      f.nome = troca(f.nome, ex => [A.cutup[ex].n[i], B.cutup[ex].n[i]]);
+      f.texto = troca(f.texto, ex => [A.cutup[ex].t[i], B.cutup[ex].t[i]]);
+    });
+    S.fi.a = troca(S.fi.a, ex => [A.foldin[ex][0], B.foldin[ex][0]]);
+    S.fi.b = troca(S.fi.b, ex => [A.foldin[ex][1], B.foldin[ex][1]]);
+    S.gr.cols.forEach((c, i) => {
+      c.nome = troca(c.nome, ex => A.grade[ex][i] && [A.grade[ex][i].nome, B.grade[ex][i].nome]);
+      c.palavras = troca(c.palavras, ex => A.grade[ex][i] && [A.grade[ex][i].palavras, B.grade[ex][i].palavras]);
+    });
+    return mudou;
+  }
+
+  function aplicaTextos() {
+    I.aplica(document);
+    const volta = t('faixa').map(x => `<span>${esc(x)}</span><i>✦</i>`).join('');
+    $('#faixa').innerHTML = volta + volta;
+    $('#modoDesc').textContent = t('desc.' + S.modo);
+    $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === I.idioma)));
+  }
+
+  function trocaIdioma(novo) {
+    if (novo === I.idioma) return;
+    const antigo = I.idioma;
+    I.idioma = novo;
+    guarda.gravar('idioma', novo);
+    const mudou = traduzExemplos(antigo, novo);
+    salva();
+    aplicaTextos();
+    preenche();
+    desenhaCaderno();
+    carta();
+    if (mudou) { linhas = []; historico = []; embaralha(false); }
+    else { desenhaMesa(); if (S.modo === 'verbasizer') desenhaGrade(); }
+  }
+  $$('[data-lang]').forEach(b => b.addEventListener('click', () => trocaIdioma(b.dataset.lang)));
 
   /* ---------- Modos ---------- */
   function trocaModo(m) {
     S.modo = m; salva();
     $$('[data-modo]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.modo === m)));
     $$('[data-painel]').forEach(p => { p.hidden = p.dataset.painel !== m; });
-    $('#modoDesc').textContent = DESC[m];
+    $('#modoDesc').textContent = t('desc.' + m);
     linhas = []; historico = [];
     embaralha(false);
   }
@@ -211,23 +268,23 @@
   $('#lin').addEventListener('change', () => embaralha());
 
   function toast(msg) {
-    const t = $('#toast'); t.textContent = msg; t.classList.add('on');
-    clearTimeout(toast.id); toast.id = setTimeout(() => t.classList.remove('on'), 1800);
+    const el = $('#toast'); el.textContent = msg; el.classList.add('on');
+    clearTimeout(toast.id); toast.id = setTimeout(() => el.classList.remove('on'), 1800);
   }
   function copia(s) {
-    if (!s) { toast('Nada para copiar'); return; }
+    if (!s) { toast(t('toast.nada')); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(s).then(() => toast('Copiado'), () => toast('Não deu para copiar aqui'));
-    } else toast('Não deu para copiar aqui');
+      navigator.clipboard.writeText(s).then(() => toast(t('toast.copiado')), () => toast(t('toast.naoCopiou')));
+    } else toast(t('toast.naoCopiou'));
   }
   $('#bCopia').addEventListener('click', () => copia(linhas.map(texto).join('\n')));
   $('#bBaixa').addEventListener('click', () => {
-    const corpo = '# Recortador de ideias — ' + new Date().toLocaleString('pt-BR') + '\n\n## Mesa\n' +
-      linhas.map(texto).join('\n') + (caderno.length ? '\n\n## Caderno\n' + caderno.join('\n') : '') + '\n';
+    const corpo = '# ' + t('meta.title') + ' — ' + new Date().toLocaleString(document.documentElement.lang) + '\n\n## ' + t('txt.mesa') + '\n' +
+      linhas.map(texto).join('\n') + (caderno.length ? '\n\n## ' + t('caderno.h') + '\n' + caderno.join('\n') : '') + '\n';
     try {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([corpo], { type: 'text/plain;charset=utf-8' }));
-      a.download = 'recortes.txt';
+      a.download = t('txt.arquivo');
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     } catch (e) { copia(corpo); }
@@ -236,8 +293,8 @@
   /* ---------- Caderno ---------- */
   function desenhaCaderno() {
     $('#caderno').innerHTML = caderno.length
-      ? caderno.map((x, i) => `<li><span>${esc(x)}</span><button data-apaga="${i}">Apagar</button></li>`).join('')
-      : '<li class="vazio">Nenhuma linha guardada ainda.</li>';
+      ? caderno.map((x, i) => `<li><span>${esc(x)}</span><button data-apaga="${i}">${esc(t('cad.apagar'))}</button></li>`).join('')
+      : `<li class="vazio">${esc(t('cad.vazio'))}</li>`;
   }
   $('#caderno').addEventListener('click', e => {
     const b = e.target.closest('[data-apaga]'); if (!b) return;
@@ -246,15 +303,16 @@
   $('#bCopCad').addEventListener('click', () => copia(caderno.join('\n')));
   $('#bLimpaCad').addEventListener('click', () => {
     if (!caderno.length) return;
-    caderno = []; guarda.gravar('caderno', caderno); desenhaCaderno(); desenhaMesa(); toast('Caderno vazio');
+    caderno = []; guarda.gravar('caderno', caderno); desenhaCaderno(); desenhaMesa(); toast(t('toast.cadVazio'));
   });
 
   /* ---------- Desvio ---------- */
   let ultima = -1;
   function carta() {
+    const cartas = D().cartas;
     let i;
-    do { i = Math.floor(Math.random() * D.cartas.length); } while (i === ultima && D.cartas.length > 1);
-    ultima = i; $('#carta').textContent = D.cartas[i];
+    do { i = Math.floor(Math.random() * cartas.length); } while (i === ultima && cartas.length > 1);
+    ultima = i; $('#carta').textContent = cartas[i];
   }
   $('#bCarta').addEventListener('click', carta);
 
@@ -277,6 +335,6 @@
     $('#lin').value = S.nLinhas; $('#oLin').textContent = S.nLinhas;
     desenhaPesos(); desenhaFontes(); desenhaGradeCols(); desenhaGrade();
   }
-  preenche(); desenhaCaderno(); carta();
-  trocaModo(DESC[S.modo] ? S.modo : 'verbasizer');
+  aplicaTextos(); preenche(); desenhaCaderno(); carta();
+  trocaModo(['verbasizer', 'cutup', 'foldin', 'grade'].includes(S.modo) ? S.modo : 'verbasizer');
 })();

@@ -14,63 +14,66 @@
 
 <header class="hero">
   <div class="wrap">
-    <p class="label-m">Ferramenta ✦ Cut-up ✦ Verbasizer</p>
-    <h1 class="titulo">Recortador de <em>ideias</em></h1>
-    <p class="lead">Escreva sobre assuntos que não combinam, corte, misture e use o acaso como faísca para reescrever, como David Bowie fazia.</p>
+    <div class="hero-topo">
+      <p class="label-m" data-i18n="hero.kicker">Ferramenta ✦ Cut-up ✦ Verbasizer</p>
+      <div class="idiomas" role="group" aria-label="Idioma" data-i18n-attr="aria-label:aria.idioma">
+        <button data-lang="pt" lang="pt-BR" aria-label="Português">PT</button>
+        <button data-lang="en" lang="en" aria-label="English">EN</button>
+        <button data-lang="es" lang="es" aria-label="Español">ES</button>
+      </div>
+    </div>
+    <h1 class="titulo" data-i18n="hero.title">Recortador de <em>ideias</em></h1>
+    <p class="lead" data-i18n="hero.lead">Escreva sobre assuntos que não combinam, corte, misture e use o acaso como faísca para reescrever, como David Bowie fazia.</p>
   </div>
 </header>
 
 <div class="faixa" aria-hidden="true">
-  <div class="faixa-trilho">
-    <span>Dadá, anos 1920</span><i>✦</i><span>Gysin e Burroughs, 1959</span><i>✦</i><span>Bowie, anos 1970</span><i>✦</i><span>Oblique Strategies, 1975</span><i>✦</i><span>Verbasizer, 1995</span><i>✦</i>
-    <span>Dadá, anos 1920</span><i>✦</i><span>Gysin e Burroughs, 1959</span><i>✦</i><span>Bowie, anos 1970</span><i>✦</i><span>Oblique Strategies, 1975</span><i>✦</i><span>Verbasizer, 1995</span><i>✦</i>
-  </div>
+  <div class="faixa-trilho" id="faixa"></div>
 </div>
 
 <main>
-<section class="metodo" id="metodo" aria-label="Método">
+<section class="metodo" id="metodo" aria-label="Método" data-i18n-attr="aria-label:aria.metodo">
   <div class="wrap">
-    <p class="label-m passo">Passo 1 ✦ Método</p>
-    <h2 class="display-s">Escolha como cortar</h2>
-    <div class="modos" role="tablist" aria-label="Método">
-      <button class="modo" role="tab" data-modo="verbasizer"><span class="modo-nome">Verbasizer</span><span class="modo-txt">Cada frase é dividida entre colunas. Cada linha nova pega pedaços de colunas e frases diferentes, como no programa de Bowie.</span></button>
-      <button class="modo" role="tab" data-modo="cutup"><span class="modo-nome">Cut-up</span><span class="modo-txt">Textos sobre assuntos sem relação, cortados em tiras de poucas palavras e religados ao acaso.</span></button>
-      <button class="modo" role="tab" data-modo="foldin"><span class="modo-nome">Fold-in</span><span class="modo-txt">Duas páginas dobradas ao meio: metade de uma frase encostada na metade de outra.</span></button>
-      <button class="modo" role="tab" data-modo="grade"><span class="modo-nome">Grade</span><span class="modo-txt">Colunas de palavras, como substantivos, verbos e lugares. Cada linha sorteia uma de cada.</span></button>
+    <p class="label-m passo" data-i18n="passo1">Passo 1 ✦ Método</p>
+    <h2 class="display-s" data-i18n="metodo.h">Escolha como cortar</h2>
+    <div class="modos" role="tablist" aria-label="Método" data-i18n-attr="aria-label:aria.metodo">
+      <button class="modo" role="tab" data-modo="verbasizer"><span class="modo-nome">Verbasizer</span><span class="modo-txt" data-i18n="modo.vb.txt">Cada frase é dividida entre colunas. Cada linha nova pega pedaços de colunas e frases diferentes, como no programa de Bowie.</span></button>
+      <button class="modo" role="tab" data-modo="cutup"><span class="modo-nome">Cut-up</span><span class="modo-txt" data-i18n="modo.cu.txt">Textos sobre assuntos sem relação, cortados em tiras de poucas palavras e religados ao acaso.</span></button>
+      <button class="modo" role="tab" data-modo="foldin"><span class="modo-nome">Fold-in</span><span class="modo-txt" data-i18n="modo.fi.txt">Duas páginas dobradas ao meio: metade de uma frase encostada na metade de outra.</span></button>
+      <button class="modo" role="tab" data-modo="grade"><span class="modo-nome" data-i18n="modo.gr.nome">Grade</span><span class="modo-txt" data-i18n="modo.gr.txt">Colunas de palavras, como substantivos, verbos e lugares. Cada linha sorteia uma de cada.</span></button>
     </div>
   </div>
 </section>
 
-
-<section class="painel" aria-label="Material">
+<section class="painel" aria-label="Material" data-i18n-attr="aria-label:aria.material">
   <div class="wrap">
-    <p class="label-m passo">Passo 2 ✦ Texto</p>
+    <p class="label-m passo" data-i18n="passo2">Passo 2 ✦ Texto</p>
     <div class="painel-topo">
-      <h2 class="display-s">Seu material</h2>
+      <h2 class="display-s" data-i18n="material.h">Seu material</h2>
       <div class="exemplos">
-        <span class="label-s">Exemplos</span>
-        <button class="pill contorno-escuro" data-ex="cidade">Cidade à noite</button>
-        <button class="pill contorno-escuro" data-ex="marca">Briefing de marca</button>
-        <button class="pill contorno-escuro" data-ex="limpar">Limpar</button>
+        <span class="label-s" data-i18n="ex.label">Exemplos</span>
+        <button class="pill contorno-escuro" data-ex="cidade" data-i18n="ex.cidade">Cidade à noite</button>
+        <button class="pill contorno-escuro" data-ex="marca" data-i18n="ex.marca">Briefing de marca</button>
+        <button class="pill contorno-escuro" data-ex="limpar" data-i18n="ex.limpar">Limpar</button>
       </div>
     </div>
 
     <div data-painel="verbasizer" class="cols">
       <div>
-        <label class="label-m" for="vbTexto">Frases — uma por linha</label>
-        <textarea id="vbTexto" rows="10" placeholder="Bowie usava de três ou quatro até vinte e poucas frases."></textarea>
+        <label class="label-m" for="vbTexto" data-i18n="vb.label">Frases — uma por linha</label>
+        <textarea id="vbTexto" rows="10" placeholder="Bowie usava de três ou quatro até vinte e poucas frases." data-i18n-attr="placeholder:vb.ph"></textarea>
         <p class="nota" id="vbConta"></p>
       </div>
       <div class="ctl">
-        <div class="row"><b class="label-m">Colunas <output id="oVbCols">4</output></b>
-          <input type="range" id="vbCols" min="2" max="6" value="4"></div>
-        <div class="row"><b class="label-m">Mistura entre frases <output id="oVbMix">70%</output></b>
-          <input type="range" id="vbMix" min="0" max="100" value="70">
-          <span class="nota">0% lê a frase original; 100% troca de frase a cada coluna.</span></div>
-        <div class="row"><b class="label-m">Peso de cada coluna</b><div id="vbPesos" class="pesos"></div></div>
+        <div class="row"><b class="label-m"><span data-i18n="vb.cols">Colunas</span> <output id="oVbCols">4</output></b>
+          <input type="range" id="vbCols" min="2" max="6" value="4" aria-label="Colunas" data-i18n-attr="aria-label:vb.cols"></div>
+        <div class="row"><b class="label-m"><span data-i18n="vb.mix">Mistura entre frases</span> <output id="oVbMix">70%</output></b>
+          <input type="range" id="vbMix" min="0" max="100" value="70" aria-label="Mistura entre frases" data-i18n-attr="aria-label:vb.mix">
+          <span class="nota" data-i18n="vb.mixnota">0% lê a frase original; 100% troca de frase a cada coluna.</span></div>
+        <div class="row"><b class="label-m" data-i18n="vb.pesos">Peso de cada coluna</b><div id="vbPesos" class="pesos"></div></div>
       </div>
       <div class="grade-wrap">
-        <p class="label-m">Como o Verbasizer vê suas frases</p>
+        <p class="label-m" data-i18n="vb.gradeh">Como o Verbasizer vê suas frases</p>
         <div class="scroll"><table id="vbGrade" class="grade"></table></div>
       </div>
     </div>
@@ -78,86 +81,86 @@
     <div data-painel="cutup">
       <div class="fontes" id="fontes"></div>
       <div class="ctl ctl-linha">
-        <div class="row"><b class="label-m">Palavras por tira <output id="oTam">4</output></b>
-          <input type="range" id="tam" min="1" max="7" value="4"></div>
-        <div class="row"><b class="label-m">Tiras por linha <output id="oTiras">3</output></b>
-          <input type="range" id="tiras" min="2" max="6" value="3"></div>
-        <label class="chk"><input type="checkbox" id="irreg" checked> Cortes irregulares (±1 palavra)</label>
-        <label class="chk"><input type="checkbox" id="alterna" checked> Não repetir a fonte em tiras seguidas</label>
+        <div class="row"><b class="label-m"><span data-i18n="cu.tam">Palavras por tira</span> <output id="oTam">4</output></b>
+          <input type="range" id="tam" min="1" max="7" value="4" aria-label="Palavras por tira" data-i18n-attr="aria-label:cu.tam"></div>
+        <div class="row"><b class="label-m"><span data-i18n="cu.tiras">Tiras por linha</span> <output id="oTiras">3</output></b>
+          <input type="range" id="tiras" min="2" max="6" value="3" aria-label="Tiras por linha" data-i18n-attr="aria-label:cu.tiras"></div>
+        <label class="chk"><input type="checkbox" id="irreg" checked> <span data-i18n="cu.irreg">Cortes irregulares (±1 palavra)</span></label>
+        <label class="chk"><input type="checkbox" id="alterna" checked> <span data-i18n="cu.alterna">Não repetir a fonte em tiras seguidas</span></label>
       </div>
     </div>
 
     <div data-painel="foldin" class="cols2">
-      <div><label class="label-m" for="fiA">Página A</label><textarea id="fiA" rows="9"></textarea></div>
-      <div><label class="label-m" for="fiB">Página B</label><textarea id="fiB" rows="9"></textarea></div>
-      <p class="nota span2">Cada linha junta a metade de uma frase da página A com a metade de uma frase da página B, como dobrar duas folhas ao meio e encostar uma na outra.</p>
+      <div><label class="label-m" for="fiA" data-i18n="fi.a">Página A</label><textarea id="fiA" rows="9"></textarea></div>
+      <div><label class="label-m" for="fiB" data-i18n="fi.b">Página B</label><textarea id="fiB" rows="9"></textarea></div>
+      <p class="nota span2" data-i18n="fi.nota">Cada linha junta a metade de uma frase da página A com a metade de uma frase da página B, como dobrar duas folhas ao meio e encostar uma na outra.</p>
     </div>
 
     <div data-painel="grade">
       <div class="gradecols" id="gradeCols"></div>
-      <p class="nota">Palavras separadas por vírgula. O peso é a chance de a coluna aparecer em cada linha. O Verbasizer original deixava restringir colunas a substantivos, verbos, adjetivos.</p>
+      <p class="nota" data-i18n="gr.nota">Palavras separadas por vírgula. O peso é a chance de a coluna aparecer em cada linha. O Verbasizer original deixava restringir colunas a substantivos, verbos, adjetivos.</p>
     </div>
-    <div class="ir"><button class="pill solido" id="bVer">Embaralhar e ver o resultado ↓</button></div>
+    <div class="ir"><button class="pill solido" id="bVer" data-i18n="bVer">Embaralhar e ver o resultado ↓</button></div>
   </div>
 </section>
 
-<section class="mesa" id="mesa" aria-label="Resultado">
+<section class="mesa" id="mesa" aria-label="Resultado" data-i18n-attr="aria-label:aria.resultado">
   <div class="wrap">
-    <p class="label-m passo">Passo 3 ✦ Resultado</p>
-    <h2 class="display-s">A mesa de recortes</h2>
+    <p class="label-m passo" data-i18n="passo3">Passo 3 ✦ Resultado</p>
+    <h2 class="display-s" data-i18n="mesa.h">A mesa de recortes</h2>
     <p class="modo-desc" id="modoDesc"></p>
 
     <div class="barra">
-      <button class="pill solido" id="bMix">Embaralhar</button>
-      <button class="pill contorno" id="bDesfaz" disabled>Desfazer</button>
-      <button class="pill contorno" id="bSolta">Soltar fixadas</button>
-      <button class="pill contorno" id="bCopia">Copiar</button>
-      <button class="pill contorno" id="bBaixa">Baixar .txt</button>
-      <label class="faixa-ctl label-s">Linhas <output id="oLin">6</output>
+      <button class="pill solido" id="bMix" data-i18n="bMix">Embaralhar</button>
+      <button class="pill contorno" id="bDesfaz" disabled data-i18n="bDesfaz">Desfazer</button>
+      <button class="pill contorno" id="bSolta" data-i18n="bSolta">Soltar fixadas</button>
+      <button class="pill contorno" id="bCopia" data-i18n="bCopia">Copiar</button>
+      <button class="pill contorno" id="bBaixa" data-i18n="bBaixa">Baixar .txt</button>
+      <label class="faixa-ctl label-s"><span data-i18n="linhas">Linhas</span> <output id="oLin">6</output>
         <input type="range" id="lin" min="1" max="12" value="6"></label>
     </div>
 
     <div id="linhas" aria-live="polite"></div>
-    <p class="dica label-s">Toque numa tira para fixá-la ✦ A estrela guarda a linha no caderno ✦ Tecla E embaralha</p>
+    <p class="dica label-s" data-i18n="dica">Toque numa tira para fixá-la ✦ A estrela guarda a linha no caderno ✦ Tecla E embaralha</p>
   </div>
 </section>
 
 <section class="duo">
   <div class="wrap duo-grid">
     <div>
-      <h2 class="display-s">Caderno</h2>
+      <h2 class="display-s" data-i18n="caderno.h">Caderno</h2>
       <ul id="caderno"></ul>
-      <div class="barra"><button class="pill contorno-escuro" id="bCopCad">Copiar caderno</button>
-        <button class="pill contorno-escuro" id="bLimpaCad">Esvaziar</button></div>
+      <div class="barra"><button class="pill contorno-escuro" id="bCopCad" data-i18n="bCopCad">Copiar caderno</button>
+        <button class="pill contorno-escuro" id="bLimpaCad" data-i18n="bLimpaCad">Esvaziar</button></div>
     </div>
     <div>
-      <h2 class="display-s">Desvio</h2>
+      <h2 class="display-s" data-i18n="desvio.h">Desvio</h2>
       <div class="carta"><p id="carta"></p></div>
-      <div class="barra"><button class="pill solido" id="bCarta">Tirar outra</button></div>
-      <p class="nota">Instruções curtas para quando travar, no espírito das Oblique Strategies de Brian Eno e Peter Schmidt. As frases são originais deste projeto.</p>
+      <div class="barra"><button class="pill solido" id="bCarta" data-i18n="bCarta">Tirar outra</button></div>
+      <p class="nota" data-i18n="desvio.nota">Instruções curtas para quando travar, no espírito das Oblique Strategies de Brian Eno e Peter Schmidt. As frases são originais deste projeto.</p>
     </div>
   </div>
 </section>
 
 <section class="historia" id="historia">
   <div class="wrap">
-    <h2 class="titulo-m">De onde vem o <em>método</em></h2>
+    <h2 class="titulo-m" data-i18n="hist.h">De onde vem o <em>método</em></h2>
     <ol class="linha-tempo">
-      <li><span class="label-s">Anos 1920</span><p>Os dadaístas montavam poemas tirando palavras recortadas de dentro de um chapéu.</p></li>
-      <li><span class="label-s">1959</span><p>O pintor Brion Gysin redescobre o corte por acaso e apresenta a técnica a William Burroughs, que a usa em livros como <i>Nova Express</i> e cria a variação fold-in: dobrar duas páginas e lê-las juntas.</p></li>
-      <li><span class="label-s">1974</span><p>No documentário <i>Cracked Actor</i>, da BBC, Bowie mostra o cut-up feito à mão. Ele chamava o método de uma espécie de “tarô ocidental”.</p></li>
-      <li><span class="label-s">1975–79</span><p>Brian Eno e Peter Schmidt lançam as Oblique Strategies, cartas com instruções para destravar decisões, usadas na trilogia de Berlim de Bowie (Low, “Heroes”, Lodger).</p></li>
-      <li><span class="label-s">1995</span><p>Com o programador Ty Roberts, Bowie leva o cut-up para um PowerBook: o Verbasizer. As frases são divididas entre colunas, e o programa embaralha pedaços de colunas e frases diferentes. Foi usado na escrita do álbum Outside.</p></li>
-      <li><span class="label-s">2013</span><p>Roberts recria o programa para a exposição “David Bowie Is”, no V&amp;A de Londres, agora alimentado por notícias.</p></li>
+      <li><span class="label-s" data-i18n="hist.d1920">Anos 1920</span><p data-i18n="hist.1920">Os dadaístas montavam poemas tirando palavras recortadas de dentro de um chapéu.</p></li>
+      <li><span class="label-s">1959</span><p data-i18n="hist.1959">O pintor Brion Gysin redescobre o corte por acaso e apresenta a técnica a William Burroughs, que a usa em livros como <i>Nova Express</i> e cria a variação fold-in: dobrar duas páginas e lê-las juntas.</p></li>
+      <li><span class="label-s">1974</span><p data-i18n="hist.1974">No documentário <i>Cracked Actor</i>, da BBC, Bowie mostra o cut-up feito à mão. Ele chamava o método de uma espécie de “tarô ocidental”.</p></li>
+      <li><span class="label-s">1975–79</span><p data-i18n="hist.1975">Brian Eno e Peter Schmidt lançam as Oblique Strategies, cartas com instruções para destravar decisões, usadas na trilogia de Berlim de Bowie (Low, “Heroes”, Lodger).</p></li>
+      <li><span class="label-s">1995</span><p data-i18n="hist.1995">Com o programador Ty Roberts, Bowie leva o cut-up para um PowerBook: o Verbasizer. As frases são divididas entre colunas, e o programa embaralha pedaços de colunas e frases diferentes. Foi usado na escrita do álbum Outside.</p></li>
+      <li><span class="label-s">2013</span><p data-i18n="hist.2013">Roberts recria o programa para a exposição “David Bowie Is”, no V&amp;A de Londres, agora alimentado por notícias.</p></li>
     </ol>
-    <p class="label-m">Fontes</p>
+    <p class="label-m" data-i18n="fontes.h">Fontes</p>
     <ul class="fontes-lista">
       <li><a href="https://www.vice.com/en/article/the-verbasizer-was-david-bowies-1995-lyric-writing-mac-app/" rel="noopener">Vice — The Verbasizer was David Bowie’s 1995 lyric-writing Mac app ↗</a></li>
-      <li><a href="https://www.allaboutjazz.com/news/ty-roberts-from-working-with-david-bowie-to-co-founding-gracenote/" rel="noopener">All About Jazz / Hypebot — Ty Roberts sobre o Verbasizer ↗</a></li>
+      <li><a href="https://www.allaboutjazz.com/news/ty-roberts-from-working-with-david-bowie-to-co-founding-gracenote/" rel="noopener" data-i18n="fonte2">All About Jazz / Hypebot — Ty Roberts sobre o Verbasizer ↗</a></li>
       <li><a href="https://bowiebible.com/albums/1-outside/2" rel="noopener">Bowie Bible — 1.Outside: creative aids ↗</a></li>
       <li><a href="https://en.wikipedia.org/wiki/Cut-up_technique" rel="noopener">Wikipedia — Cut-up technique ↗</a></li>
       <li><a href="https://en.wikipedia.org/wiki/Oblique_Strategies" rel="noopener">Wikipedia — Oblique Strategies ↗</a></li>
-      <li><a href="https://www.openculture.com/2015/02/bowie-cut-up-technique.html" rel="noopener">Open Culture — Bowie e o cut-up de Burroughs ↗</a></li>
+      <li><a href="https://www.openculture.com/2015/02/bowie-cut-up-technique.html" rel="noopener" data-i18n="fonte6">Open Culture — Bowie e o cut-up de Burroughs ↗</a></li>
     </ul>
   </div>
 </section>
@@ -165,14 +168,15 @@
 
 <footer class="rodape">
   <div class="wrap">
-    <p>Projeto independente, sem ligação com David Bowie, Ty Roberts ou Brian Eno. Código aberto sob licença MIT.</p>
-    <a href="#metodo" class="label-m">Voltar ao método ↑</a>
+    <p data-i18n="rodape">Projeto independente, sem ligação com David Bowie, Ty Roberts ou Brian Eno. Código aberto sob licença MIT.</p>
+    <a href="#metodo" class="label-m" data-i18n="voltar">Voltar ao método ↑</a>
   </div>
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/motor.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/dados.js"></script>
 <script src="js/app.js"></script>
 </body>

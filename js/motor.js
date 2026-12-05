@@ -22,7 +22,7 @@
       .filter(Boolean);
   }
 
-  const limpa = s => String(s).replace(/^[,;:—–\-"“”'‘’(]+|[.,;:!?…"“”'‘’)]+$/g, '').trim();
+  const limpa = s => String(s).replace(/^[,;:—–\-"“”'‘’(¿¡]+|[.,;:!?…"“”'‘’)]+$/g, '').trim();
 
   function escolhePeso(itens, peso, r) {
     const tot = itens.reduce((a, x) => a + Math.max(0, peso(x)), 0);

@@ -54,6 +54,13 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visib
 /* Hero */
 .hero { padding: 72px 0 56px; }
 
+.hero-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.hero-topo .label-m { margin: 0; }
+.idiomas { display: flex; gap: 6px; }
+.idiomas button { font: 500 13px/1 var(--font-mono); letter-spacing: .06em; min-width: 48px; min-height: 44px; padding: 0 14px; border-radius: var(--radius-pill); border: 1.5px solid var(--base-preto); background: transparent; color: var(--base-preto); cursor: pointer; }
+.idiomas button:hover { background: var(--acento-lima); border-color: var(--acento-lima); }
+.idiomas button[aria-pressed="true"] { background: var(--base-preto); color: var(--base-off-white); border-color: var(--base-preto); }
+
 /* Faixa */
 .faixa { background: var(--acento-lima); height: 80px; overflow: hidden; display: flex; align-items: center; }
 .faixa-trilho { display: flex; gap: 32px; white-space: nowrap; font: 500 13px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; animation: rola 40s linear infinite; padding-left: 32px; }
@@ -98,7 +105,6 @@ input[type=range] { accent-color: var(--acento-lima); height: 44px; }
 .tira.c4 { border-left-color: var(--base-preto); }
 .tira.c5 { border-left-color: var(--wire-placeholder); }
 .tira.pin { background: var(--acento-lima); border-left-color: var(--base-preto); }
-.tira.pin .rot::after { content: " ✦ fixada"; }
 .estrela { min-width: 44px; min-height: 44px; border-radius: 50%; border: 1.5px solid var(--base-off-white); background: transparent; color: var(--base-off-white); font-size: 18px; cursor: pointer; align-self: center; }
 .estrela.on { background: var(--acento-lima); border-color: var(--acento-lima); color: var(--base-preto); }
 .vazio-mesa { font: italic 400 32px/1.2 var(--font-serif); color: var(--wire-linha); }

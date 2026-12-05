@@ -6,6 +6,8 @@ Você escreve frases sobre assuntos que não têm nada a ver um com o outro, o p
 
 **▶ Usar online:** https://ltandrade.github.io/recortador-de-ideias/
 
+Disponível em **português, inglês e espanhol** (botões PT / EN / ES no topo). A interface, os textos de exemplo e as cartas de desvio mudam de idioma; o texto que você escreveu fica como está.
+
 ---
 
 ## Os quatro modos
@@ -25,6 +27,7 @@ Em todos os modos:
 - **Copiar / Baixar .txt:** leva a mesa e o caderno para fora.
 - **Desvio:** cartas com instruções curtas para quando travar, no espírito das *Oblique Strategies* de Brian Eno e Peter Schmidt. As frases são originais deste projeto, não as das cartas.
 - **Atalho:** tecla `E` embaralha.
+- **Idioma:** PT, EN ou ES. Na primeira visita segue o idioma do navegador; depois lembra a escolha.
 
 ## Como usar o resultado
 
@@ -56,7 +59,8 @@ npm test
 index.html        página
 css/style.css     estilos
 js/motor.js       lógica pura dos quatro modos (sem DOM, testável no Node)
-js/dados.js       textos de exemplo e cartas de desvio
+js/i18n.js        textos da interface em PT, EN e ES
+js/dados.js       textos de exemplo e cartas de desvio nos três idiomas
 js/app.js         interface
 test/             testes do motor (node --test)
 ```
