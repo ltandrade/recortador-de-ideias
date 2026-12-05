@@ -30,6 +30,8 @@
   let historico = [];
   let caderno = guarda.ler('caderno', []);
   const salva = () => guarda.gravar('estado', S);
+  // Envia só o nome da ação; nunca o texto do usuário. Não faz nada sem consentimento.
+  const mede = (nome, params) => { if (window.Analytics) window.Analytics.evento(nome, Object.assign({ modo: S.modo, idioma: I.idioma }, params)); };
 
   /* ---------- Geração ---------- */
   function gerador() {
@@ -94,8 +96,10 @@
     const s = e.target.closest('[data-estrela]');
     if (s) {
       const x = texto(linhas[s.dataset.estrela]);
-      caderno = caderno.includes(x) ? caderno.filter(y => y !== x) : [x, ...caderno];
+      const nova = !caderno.includes(x);
+      caderno = nova ? [x, ...caderno] : caderno.filter(y => y !== x);
       guarda.gravar('caderno', caderno);
+      if (nova) mede('guardar_linha');
       desenhaCaderno(); desenhaMesa();
     }
   });
@@ -187,6 +191,7 @@
       S.gr.cols = vazio ? S.gr.cols.map(c => ({ nome: c.nome, palavras: '', peso: c.peso })) : copiaObj(d.grade[ex]);
     }
     salva(); preenche(); linhas = []; embaralha(false);
+    mede('exemplo', { exemplo: ex });
   }));
 
   /* ---------- Idioma ----------
@@ -239,7 +244,7 @@
     if (mudou) { linhas = []; historico = []; embaralha(false); }
     else { desenhaMesa(); if (S.modo === 'verbasizer') desenhaGrade(); }
   }
-  $$('[data-lang]').forEach(b => b.addEventListener('click', () => trocaIdioma(b.dataset.lang)));
+  $$('[data-lang]').forEach(b => b.addEventListener('click', () => { trocaIdioma(b.dataset.lang); mede('trocar_idioma'); }));
 
   /* ---------- Modos ---------- */
   function trocaModo(m) {
@@ -250,12 +255,12 @@
     linhas = []; historico = [];
     embaralha(false);
   }
-  $$('[data-modo]').forEach(b => b.addEventListener('click', () => trocaModo(b.dataset.modo)));
+  $$('[data-modo]').forEach(b => b.addEventListener('click', () => { trocaModo(b.dataset.modo); mede('escolher_modo'); }));
 
   /* ---------- Barra ---------- */
-  $('#bMix').addEventListener('click', () => embaralha());
+  $('#bMix').addEventListener('click', () => { embaralha(); mede('embaralhar'); });
   $('#bVer').addEventListener('click', () => {
-    embaralha();
+    embaralha(); mede('embaralhar', { origem: 'material' });
     $('#mesa').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
   $('#bDesfaz').addEventListener('click', () => {
@@ -277,10 +282,11 @@
       navigator.clipboard.writeText(s).then(() => toast(t('toast.copiado')), () => toast(t('toast.naoCopiou')));
     } else toast(t('toast.naoCopiou'));
   }
-  $('#bCopia').addEventListener('click', () => copia(linhas.map(texto).join('\n')));
+  $('#bCopia').addEventListener('click', () => { copia(linhas.map(texto).join('\n')); mede('copiar'); });
   $('#bBaixa').addEventListener('click', () => {
     const corpo = '# ' + t('meta.title') + ' — ' + new Date().toLocaleString(document.documentElement.lang) + '\n\n## ' + t('txt.mesa') + '\n' +
       linhas.map(texto).join('\n') + (caderno.length ? '\n\n## ' + t('caderno.h') + '\n' + caderno.join('\n') : '') + '\n';
+    mede('baixar_txt');
     try {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([corpo], { type: 'text/plain;charset=utf-8' }));
@@ -314,7 +320,7 @@
     do { i = Math.floor(Math.random() * cartas.length); } while (i === ultima && cartas.length > 1);
     ultima = i; $('#carta').textContent = cartas[i];
   }
-  $('#bCarta').addEventListener('click', carta);
+  $('#bCarta').addEventListener('click', () => { carta(); mede('tirar_carta'); });
 
   /* ---------- Atalho ---------- */
   document.addEventListener('keydown', e => {

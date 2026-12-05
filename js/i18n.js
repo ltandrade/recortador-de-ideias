@@ -104,7 +104,11 @@
       'aria.chanceColuna': 'Chance da coluna {n}',
       'aria.estrela': 'Guardar linha no caderno',
       'txt.mesa': 'Mesa',
-      'txt.arquivo': 'recortes.txt'
+      'txt.arquivo': 'recortes.txt',
+      'cookies.txt': 'Este site usa o Google Analytics, com cookies, para contar visitas e entender como a ferramenta é usada. O texto que você escreve não é enviado.',
+      'cookies.aceitar': 'Aceitar',
+      'cookies.recusar': 'Recusar',
+      'cookies.link': 'Cookies'
     },
 
     en: {
@@ -203,7 +207,11 @@
       'aria.chanceColuna': 'Column {n} chance',
       'aria.estrela': 'Save line to notebook',
       'txt.mesa': 'Table',
-      'txt.arquivo': 'cutups.txt'
+      'txt.arquivo': 'cutups.txt',
+      'cookies.txt': 'This site uses Google Analytics, with cookies, to count visits and see how the tool is used. The text you write is never sent.',
+      'cookies.aceitar': 'Accept',
+      'cookies.recusar': 'Decline',
+      'cookies.link': 'Cookies'
     },
 
     es: {
@@ -302,7 +310,11 @@
       'aria.chanceColuna': 'Probabilidad de la columna {n}',
       'aria.estrela': 'Guardar línea en el cuaderno',
       'txt.mesa': 'Mesa',
-      'txt.arquivo': 'recortes.txt'
+      'txt.arquivo': 'recortes.txt',
+      'cookies.txt': 'Este sitio usa Google Analytics, con cookies, para contar visitas y entender cómo se usa la herramienta. El texto que escribes no se envía.',
+      'cookies.aceitar': 'Aceptar',
+      'cookies.recusar': 'Rechazar',
+      'cookies.link': 'Cookies'
     }
   };
 

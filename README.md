@@ -38,6 +38,10 @@ Em todos os modos:
 
 Também serve para naming, conceitos de campanha, títulos e roteiros: use o exemplo **Briefing de marca** como ponto de partida.
 
+## Estatísticas
+
+O site publicado usa o Google Analytics (tag `GTM-NVSLM327`), mas só depois que a pessoa aceita o aviso de cookies; quem recusa não carrega nada do Google. Além das visitas, são registradas ações sem nenhum texto do usuário: `embaralhar`, `escolher_modo`, `copiar`, `baixar_txt`, `guardar_linha`, `tirar_carta`, `exemplo` e `trocar_idioma`, com o modo e o idioma em uso. Rodando localmente ou em outro endereço, o Analytics fica desligado.
+
 ## Rodar localmente
 
 Não tem build nem dependências. Abra o `index.html` no navegador, ou sirva a pasta:
@@ -60,6 +64,7 @@ index.html        página
 css/style.css     estilos
 js/motor.js       lógica pura dos quatro modos (sem DOM, testável no Node)
 js/i18n.js        textos da interface em PT, EN e ES
+js/analytics.js   Google Analytics com aviso de consentimento
 js/dados.js       textos de exemplo e cartas de desvio nos três idiomas
 js/app.js         interface
 test/             testes do motor (node --test)

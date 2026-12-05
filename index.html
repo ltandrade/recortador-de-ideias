@@ -169,15 +169,27 @@
 <footer class="rodape">
   <div class="wrap">
     <p data-i18n="rodape">Projeto independente, sem ligação com David Bowie, Ty Roberts ou Brian Eno. Código aberto sob licença MIT.</p>
-    <a href="#metodo" class="label-m" data-i18n="voltar">Voltar ao método ↑</a>
+    <div class="rodape-links">
+      <a href="#" id="bCookies" class="label-m" data-i18n="cookies.link">Cookies</a>
+      <a href="#metodo" class="label-m" data-i18n="voltar">Voltar ao método ↑</a>
+    </div>
   </div>
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
+<div class="cookies" id="cookies" role="region" aria-label="Cookies" data-i18n-attr="aria-label:cookies.link" hidden>
+  <p data-i18n="cookies.txt">Este site usa o Google Analytics, com cookies, para contar visitas e entender como a ferramenta é usada. O texto que você escreve não é enviado.</p>
+  <div class="cookies-botoes">
+    <button class="pill solido" id="cSim" data-i18n="cookies.aceitar">Aceitar</button>
+    <button class="pill contorno" id="cNao" data-i18n="cookies.recusar">Recusar</button>
+  </div>
+</div>
+
 <script src="js/motor.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/dados.js"></script>
+<script src="js/analytics.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
