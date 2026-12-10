@@ -57,6 +57,10 @@ Testes do motor (Node 18+):
 npm test
 ```
 
+## Aplicativo de Mac
+
+A pasta [`desktop/`](desktop/) empacota este site como um aplicativo de Mac que funciona sem internet, guarda o caderno no computador e tem um item de menu para desinstalar. As instruções estão em [`desktop/README.md`](desktop/README.md).
+
 ## Estrutura
 
 ```

@@ -1,0 +1,22 @@
+{
+  "name": "recortador-de-ideias-desktop",
+  "version": "1.0.0",
+  "description": "Empacota o Recortador de ideias como aplicativo de Mac que roda sem internet.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "web": "node build/prepare.js",
+    "start": "node build/prepare.js && electron app",
+    "test": "node build/prepare.js && electron test/smoke.js --saida=dist/teste",
+    "icone": "python3 build/icone.py build",
+    "build": "bash build/build.sh"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/roboto-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "electron": "45.7.0"
+  }
+}
