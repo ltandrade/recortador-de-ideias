@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# gerado por build/prepare.js a partir da raiz do repositório
+app/web/
