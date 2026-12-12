@@ -57,11 +57,28 @@ Testes do motor (Node 18+):
 npm test
 ```
 
+## Design
+
+O visual segue o design system **Portfólio**, o sistema do portfólio de direção de arte & motion: off-white e preto, lima para ação, laranja para contato, roxo para divisor; Space Grotesk, Instrument Serif itálico, Inter e Roboto Mono em caixa-alta; blocos retos, cor chapada, sem sombra nem gradiente, só a pílula arredondada.
+
+Aqui não há pasta `ds/`: tudo fica em `css/style.css`, que tem os tokens do sistema copiados no início e os componentes reescritos com nomes próprios (`.pill`, `.titulo`, `.label-m`), não os do sistema (`.pf-pill`, `.pf-titulo`).
+
+| O que | Onde |
+| --- | --- |
+| **Tokens**: cores, fontes, margem, gutter, padding da pílula | início de `css/style.css`, bloco `:root` |
+| **Tipografia** (`.label-m`, `.label-s`, `.lead`, `.display-s`, `.titulo`, `.titulo-m`, `.nota`) | seção `/* Tipografia */` de `css/style.css` |
+| **Botão em pílula** (`.pill`) | seção `/* Botão em pílula */` |
+| **Telas**: Hero, Faixa, Passos, Método, Mesa, Painel, Caderno e desvio, História, Rodapé | seções com esses nomes em `css/style.css` |
+| **Fontes** | `<link>` do Google Fonts no `<head>` do `index.html` |
+| **Design original** | Arquivo `Portfolio_Wireframe_Site_e_Slides_v2`, de onde o sistema foi extraído |
+
+Mudou algo no sistema (cor, fonte, espaçamento)? Atualize o bloco `:root`. Três cores de apoio estão soltas no `css/style.css` e não vêm do sistema: `#57534f` e `#6b6660` (textos secundários) e `#fff` (fundo do campo de texto).
+
 ## Estrutura
 
 ```
 index.html        página
-css/style.css     estilos
+css/style.css     estilos e design (tokens do sistema "Portfólio" no início)
 js/motor.js       lógica pura dos quatro modos (sem DOM, testável no Node)
 js/i18n.js        textos da interface em PT, EN e ES
 js/analytics.js   Google Analytics com aviso de consentimento
