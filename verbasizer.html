@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Verbasizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/verbasizer.css?v=202612131753">
+</head>
+<body>
+<a class="pular" href="#saida" data-t="pular">Pular para o resultado</a>
+
+<nav class="menubar" aria-label="Menu" data-ta="aria-label:menu">
+  <span class="logo" aria-hidden="true">✦</span>
+  <div class="menu">
+    <button class="menu-btn" aria-expanded="false" aria-controls="m-arquivo" data-t="arquivo">Arquivo</button>
+    <ul class="menu-lista" id="m-arquivo" hidden>
+      <li><button data-acao="exemplo" data-t="mExemplo">Carregar exemplo</button></li>
+      <li><button data-acao="limpar" data-t="mLimpar">Limpar frases</button></li>
+      <li><button data-acao="exportar" data-t="mExportar">Exportar como texto</button></li>
+      <li class="sep" role="separator"></li>
+      <li><button data-acao="voltar" data-t="mVoltar">Voltar ao Recortador</button></li>
+    </ul>
+  </div>
+  <div class="menu">
+    <button class="menu-btn" aria-expanded="false" aria-controls="m-editar" data-t="editar">Editar</button>
+    <ul class="menu-lista" id="m-editar" hidden>
+      <li><button data-acao="copiar" data-t="mCopiar">Copiar resultado</button></li>
+      <li><button data-acao="copiarScrap" data-t="mCopiarScrap">Copiar álbum</button></li>
+    </ul>
+  </div>
+  <div class="menu">
+    <button class="menu-btn" aria-expanded="false" aria-controls="m-verb" data-t="verbasize">Verbasizar</button>
+    <ul class="menu-lista" id="m-verb" hidden>
+      <li><button data-acao="sortear" data-t="mSortear">Randomizar <kbd>R</kbd></button></li>
+      <li><button data-acao="pesos" data-t="mPesos">Pesos iguais</button></li>
+    </ul>
+  </div>
+  <div class="menu">
+    <button class="menu-btn" aria-expanded="false" aria-controls="m-ajuda" data-t="ajuda">Ajuda</button>
+    <ul class="menu-lista" id="m-ajuda" hidden>
+      <li><button data-acao="sobre" data-t="mSobre">Sobre o Verbasizer…</button></li>
+    </ul>
+  </div>
+  <div class="menubar-dir">
+    <label class="sr" for="idioma" data-t="idioma">Idioma</label>
+    <select id="idioma">
+      <option value="pt">PT</option>
+      <option value="en">EN</option>
+      <option value="es">ES</option>
+    </select>
+    <span class="relogio" id="relogio" aria-hidden="true"></span>
+  </div>
+</nav>
+
+<main class="mesa" id="mesa">
+  <section class="janela principal" aria-labelledby="titulo">
+    <div class="barra-titulo">
+      <a class="fechar" href="index.html" aria-label="Voltar ao Recortador" data-ta="aria-label:mVoltar"></a>
+      <h1 id="titulo"><span>Verbasizer</span></h1>
+    </div>
+    <div class="corpo">
+      <form class="entrada" id="fEntrada">
+        <label for="frase" data-t="frase">Frase</label>
+        <input id="frase" type="text" autocomplete="off" data-ta="placeholder:frasePh" placeholder="Digite uma frase e clique em Adicionar">
+        <button type="submit" class="botao" data-t="adicionar">Adicionar</button>
+      </form>
+
+      <div class="controles">
+        <label class="ctl"><span data-t="colunas">Colunas</span>
+          <select id="cols"></select></label>
+        <label class="ctl"><span data-t="mistura">Aleatoriedade</span>
+          <input type="range" id="mistura" min="0" max="100" step="10" aria-describedby="misturaVal">
+          <output id="misturaVal"></output></label>
+        <label class="ctl"><span data-t="linhas">Linhas</span>
+          <select id="nLinhas"></select></label>
+      </div>
+
+      <div class="grade-moldura">
+        <table class="grade" id="grade">
+          <caption class="sr" data-t="legenda">Frases divididas em colunas</caption>
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="contagem" id="contagem" aria-live="polite"></p>
+
+      <div class="acao">
+        <button class="botao padrao" id="bSortear" data-t="sortear">Randomizar</button>
+      </div>
+
+      <div class="saida" id="saida" tabindex="-1" aria-labelledby="saidaTit">
+        <h2 class="sr" id="saidaTit" data-t="resultado">Resultado</h2>
+        <ol id="saidaLista"></ol>
+      </div>
+      <p class="dica" data-t="dica">Clique numa linha para guardá-la no Álbum.</p>
+      <p class="sr" id="anuncio" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="janela album" aria-labelledby="tAlbum">
+    <div class="barra-titulo">
+      <span class="fechar decor" aria-hidden="true"></span>
+      <h2 id="tAlbum"><span data-t="album">Álbum</span></h2>
+    </div>
+    <div class="corpo">
+      <ul id="albumLista"></ul>
+      <div class="acao-album">
+        <button class="botao" data-acao="copiarScrap" data-t="copiar">Copiar</button>
+        <button class="botao" id="bLimpaAlbum" data-t="esvaziar">Esvaziar</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="porta" aria-labelledby="portaTit">
+  <form method="dialog" id="fPorta" class="dialogo">
+    <div class="icone-alerta" aria-hidden="true">!</div>
+    <div>
+      <h2 id="portaTit" data-t="portaTit">Programa restrito</h2>
+      <p data-t="portaTxt">Digite o código de acesso para abrir o Verbasizer.</p>
+      <label for="codigo" data-t="codigo">Código</label>
+      <input id="codigo" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="portaErro">
+      <p class="erro" id="portaErro" role="alert"></p>
+      <div class="botoes">
+        <button type="button" class="botao" id="bCancela" data-t="cancelar">Cancelar</button>
+        <button type="submit" class="botao padrao" data-t="ok">OK</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="sobre" aria-labelledby="sobreTit">
+  <div class="dialogo">
+    <div class="icone-app" aria-hidden="true">✦</div>
+    <div>
+      <h2 id="sobreTit">Verbasizer</h2>
+      <p data-t="sobreTxt"></p>
+      <div class="botoes"><button class="botao padrao" id="bFechaSobre" data-t="ok">OK</button></div>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/motor.js?v=202612131753"></script>
+<script src="js/dados.js?v=202612131753"></script>
+<script src="js/analytics.js?v=202612131753"></script>
+<script src="js/verbasizer.js?v=202612131753"></script>
+</body>
+</html>

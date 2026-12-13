@@ -329,6 +329,29 @@
     e.preventDefault(); embaralha();
   });
 
+  /* ---------- Entrada secreta ----------
+   * Teclado: digitar o código em qualquer lugar fora dos campos abre o Verbasizer já liberado.
+   * Toque: 7 toques rápidos no título abrem o Verbasizer, que pede o código.
+   * O código não aparece no fonte: só o hash SHA-256 dele.
+   */
+  const SEGREDO = '31207a2065f46a5b948fce6fe5c13e85abaf5631e2f894b47dcd4fce14f6c57b';
+  let digitado = '';
+  document.addEventListener('keydown', async e => {
+    if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, textarea, select')) return;
+    digitado = (digitado + e.key.toLowerCase()).slice(-7);
+    if (digitado.length < 7 || !(window.crypto && crypto.subtle)) return;
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(digitado));
+    const h = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+    if (h === SEGREDO) { guarda.gravar('secreto', true); location.href = 'verbasizer.html'; }
+  });
+  let toques = 0, ultimoToque = 0;
+  $('.titulo').addEventListener('click', () => {
+    const agora = Date.now();
+    toques = agora - ultimoToque < 600 ? toques + 1 : 1;
+    ultimoToque = agora;
+    if (toques >= 7) location.href = 'verbasizer.html';
+  });
+
   /* ---------- Início ---------- */
   function preenche() {
     $('#vbTexto').value = S.vb.texto;

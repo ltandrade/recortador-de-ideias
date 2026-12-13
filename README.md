@@ -38,6 +38,14 @@ Em todos os modos:
 
 Também serve para naming, conceitos de campanha, títulos e roteiros: use o exemplo **Briefing de marca** como ponto de partida.
 
+## Versão secreta
+
+Existe uma releitura do Verbasizer original, com a janela de Mac de 1995 e o resultado em máquina de escrever sobre fundo azul-acinzentado, como na gravação de 1995. Ela não tem link no site: a entrada fica escondida e pede um código de acesso. O código não está no fonte, só o hash SHA-256 dele (é uma brincadeira, não proteção real: o site é estático e público).
+
+Funciona como o programa descrito por Bowie e Ty Roberts: cada frase vira uma linha dividida em colunas, cada coluna tem peso de 0 a 5, e ao randomizar o programa pega pedaços de colunas e frases diferentes. Tem álbum para guardar linhas, exportação em .txt, menus navegáveis por teclado e layout para celular.
+
+Arquivos: `verbasizer.html`, `css/verbasizer.css`, `js/verbasizer.js`.
+
 ## Estatísticas
 
 O site publicado usa o Google Analytics (tag `GTM-NVSLM327`), mas só depois que a pessoa aceita o aviso de cookies; quem recusa não carrega nada do Google. Além das visitas, são registradas ações sem nenhum texto do usuário: `embaralhar`, `escolher_modo`, `copiar`, `baixar_txt`, `guardar_linha`, `tirar_carta`, `exemplo` e `trocar_idioma`, com o modo e o idioma em uso. Rodando localmente ou em outro endereço, o Analytics fica desligado.
