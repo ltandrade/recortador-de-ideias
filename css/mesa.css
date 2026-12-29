@@ -32,7 +32,7 @@ a:hover { text-decoration-thickness: 2px; }
 .label-s { font-size: 14px; }
 .display-s { font: 600 26px/1.1 var(--font-pixel); letter-spacing: 0; }
 .titulo { font: 600 clamp(40px, 7vw, 76px)/1 var(--font-pixel); letter-spacing: 0; }
-.titulo em, .titulo-m em { font: 400 1em/1 var(--font-pixel); letter-spacing: 0; font-style: normal; }
+.titulo em, .titulo-m em { font: 600 1em/1 var(--font-pixel); letter-spacing: 0; font-style: normal; }
 .lead { font: 400 18px/1.4 var(--font-sans); letter-spacing: 0; }
 .nota { font: 400 14px/1.45 var(--font-sans); color: var(--tinta); }
 
